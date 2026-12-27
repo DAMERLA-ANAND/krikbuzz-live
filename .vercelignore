@@ -1,0 +1,8 @@
+.env*
+data/
+node_modules/
+vercel-site*/
+fixtures/
+*.sqlite*
+*.test.js
+test-server.js

@@ -1,0 +1,11 @@
+{
+  "framework": null,
+  "regions": ["iad1"],
+  "buildCommand": "node build-site.mjs",
+  "outputDirectory": "public",
+  "functions": { "api/live.js": { "maxDuration": 300, "includeFiles": "password-worker.js" } },
+  "rewrites": [
+    { "source": "/ws", "destination": "/api/live" },
+    { "source": "/api/:path*", "destination": "/api/live" }
+  ]
+}

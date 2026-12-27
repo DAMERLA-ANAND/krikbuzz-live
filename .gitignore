@@ -1,0 +1,11 @@
+node_modules/
+data/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+.vercel/
+vercel-site/
+vercel-site-check/
+
+public/

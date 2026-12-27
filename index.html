@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10251d"><meta name="description" content="Krikbuzz Live — live cricket scores, fan predictions and match chat."><title>Krikbuzz Live — Match Centre</title><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/styles.css"></head>
+<body><header class="top"><a class="brand" href="/" aria-label="Krikbuzz home"><span class="brand-icon">K</span>KRIKBUZZ<span class="brand-live">LIVE</span></a><div class="top-right"><span id="connection" class="connection"><i></i> Connecting</span><button id="auth-toggle" aria-haspopup="dialog" class="button button-small" type="button">Sign in</button></div></header><main><section class="hero"><div class="eyebrow"><span class="pulse"></span> LIVE MATCH CENTRE <span class="separator">/</span> <span id="view-name">DEMO</span></div><h1>Cricket, as it happens.</h1><p class="subheading">Every ball. Every big moment. Your people in the stands.</p></section>
+<nav class="match-nav" aria-label="Match centre">
+  <button aria-controls="demo-view" aria-pressed="true">Demo match</button>
+  <button aria-controls="real-scores" aria-pressed="false">Live scores</button>
+  <button aria-controls="videos-view" aria-pressed="false">Highlights</button>
+  <button id="discussion-tab" aria-controls="discussion" aria-pressed="false">Discussion<span id="chat-unread" hidden></span></button>
+</nav>
+<section id="discussion" class="panel fan-panel" aria-labelledby="chat-title" hidden>
+  <header class="room-header">
+    <div>
+      <div class="eyebrow"><span class="pulse"></span> <span id="room-fixture">INDIA v AUSTRALIA · DEMO</span></div>
+      <h2 id="chat-title">Discussion</h2>
+    </div>
+    <div class="room-score"><strong id="room-score">—</strong><small id="room-overs">Connecting…</small></div>
+  </header>
+  <div class="room-picker">
+    <label for="room-choice">Match</label>
+    <select id="room-choice"><option value="demo">India vs Australia · Demo</option></select>
+    <button type="button" class="link-button" id="room-card">Scorecard ↗</button>
+  </div>
+  <div class="room-info"><span id="room-state">Connecting…</span><span id="moderation-mode">Moderated</span></div>
+  <div class="room-stream">
+    <button id="older-chat" type="button" class="link-button" hidden>Load older messages</button>
+    <div id="chat-messages" class="chat-messages" tabindex="0" role="log" aria-label="Fan messages" aria-relevant="additions"></div>
+    <p id="chat-history-status" class="room-status" role="status">Loading discussion…</p>
+    <button id="retry-chat" type="button" class="link-button" hidden>Retry</button>
+    <button id="latest-chat" type="button" class="link-button" hidden>↓ Latest</button>
+    <div id="reaction-burst" aria-hidden="true"></div>
+  </div>
+  <div class="composer">
+    <div id="quick-cheers" role="group" aria-label="Send a quick reaction"></div>
+    <div id="reply-bar" hidden><span id="reply-target"></span><button type="button" id="cancel-reply" aria-label="Cancel reply">×</button></div>
+    <div id="emoji-tray" role="group" aria-label="Insert an emoji" hidden></div>
+    <form id="chat-form" class="chat-form">
+      <button type="button" id="toggle-emoji" aria-label="Choose an emoji" aria-controls="emoji-tray" aria-expanded="false">☺</button>
+      <input id="chat-text" maxlength="500" autocomplete="off" placeholder="Join the discussion…" aria-label="Chat message" required>
+      <button id="send-chat" class="button" type="submit" disabled>Send</button>
+    </form>
+    <div class="room-meta"><span>Public · 5 posts per 10 seconds</span><span id="chat-length">0 / 500</span></div>
+    <p id="chat-status" class="form-message" role="status"></p>
+  </div>
+</section>
+<section id="real-scores" class="explore" hidden>
+  <div class="section-heading"><h2 id="live-title" tabindex="-1">Choose a match</h2><button id="reload-scores" class="link-button">↻ Refresh scores</button></div>
+  <p id="score-source" role="status"></p>
+  <button type="button" id="all-matches" class="link-button" hidden>← All live matches</button>
+  <div id="selected-match"></div>
+  <div id="real-results" class="score-grid"></div>
+  <a class="external" href="https://www.google.com/search?q=cricket+live+scores" target="_blank" rel="noopener noreferrer">Check cricket scores on Google ↗</a>
+</section>
+<section id="videos-view" class="explore" hidden>
+  <h2>Official highlights</h2>
+  <p role="status" id="video-source"></p>
+  <div id="clips"></div>
+  <h3>Watch on YouTube</h3><div id="channels"></div>
+</section>
+<div id="demo-view">
+<section class="scorecard panel" aria-label="Live match score"><div class="scorecard-top"><div class="match-label"><span class="live-pill">● LIVE</span><span>INTERNATIONAL · 1ST INNINGS</span></div><span class="match-date">BALL BY BALL</span></div><div class="teams"><div class="team"><div class="team-heading"><span class="flag">🇮🇳</span><span><strong>IND</strong><small>INDIA</small></span></div><div id="score" class="score">0<span class="score-slash">/</span>0</div><div id="overs" class="score-detail">0.0 overs · RR 0.00</div></div><div class="vs">VS</div><div class="team team-away"><div class="team-heading"><span class="flag">🇦🇺</span><span><strong>AUS</strong><small>AUSTRALIA</small></span></div><div class="score">—<span class="score-slash">/</span>—</div><div class="score-detail">UP NEXT</div></div></div><div class="scorecard-footer"><span>Batting: <strong>INDIA</strong></span><span id="ball-count">Waiting for first ball</span></div></section><section class="ticker panel"><span class="ticker-tag">LATEST</span><span id="latest">The match is about to begin. Stay tuned.</span></section>
+<section id="momentum" class="panel momentum" aria-label="Recent scoring" hidden>
+  <div><span class="eyebrow form-label" id="form-label"></span><strong id="form-score" class="form-score"></strong></div>
+  <div id="form-balls" class="form-balls"></div>
+  <span id="form-detail" class="form-detail"></span>
+</section>
+<div class="content-grid"><div class="main-column">
+
+<button type="button" class="link-button" id="wicket-alert" hidden>Enable demo wicket alerts while open</button>
+<details class="panel section-panel" id="player-card">
+  <summary>Batting and bowling figures</summary>
+  <div id="player-stats">Waiting for player data…</div>
+</details>
+<section class="panel section-panel" id="recap" hidden>
+  <div class="eyebrow" id="recap-label"></div>
+  <h2 id="recap-title"></h2>
+  <ol id="highlights"></ol>
+</section>
+<section class="panel section-panel pick-panel" aria-labelledby="pick-title">
+  <div class="section-heading">
+    <div>
+      <div class="eyebrow">MAKE YOUR CALL</div>
+      <h2 id="pick-title">Next over</h2>
+    </div>
+    <span id="pick-badge">Syncing</span>
+  </div>
+  <p class="description" id="pick-rule">Tap once to lock in your pick before the first delivery. Extras count.</p>
+  <div id="buckets" class="buckets" role="group" aria-label="Predict runs in the next over" aria-describedby="pick-rule">
+    <button type="button" class="bucket" data-bucket="0-5" disabled>0–5 <small>runs</small></button>
+    <button type="button" class="bucket" data-bucket="6-10" disabled>6–10 <small>runs</small></button>
+    <button type="button" class="bucket" data-bucket="11+" disabled>11+ <small>runs</small></button>
+  </div>
+  <p id="prediction-status" role="status">Waiting for the live score…</p>
+  <details id="forecast" hidden>
+    <summary>Full-over estimates</summary>
+    <p id="percentages"></p>
+    <p id="insight"></p>
+  </details>
+  <div id="in-play" hidden>
+    <span id="active-pick"></span>
+    <progress id="over-progress" aria-label="Legal balls in the predicted over" max="6" value="0"></progress>
+  </div>
+  <button type="button" id="pick-retry" class="link-button" hidden>Refresh picks</button>
+  <div class="over-trend" id="over-trend" hidden>
+    <span>Recent overs</span>
+    <ol id="trend-values" aria-label="Completed overs, oldest first"></ol>
+  </div>
+  <div class="points-rule"><strong>+10</strong> exact <span>·</span> <strong>+3</strong> adjacent <span>·</span> 0 otherwise</div>
+  <div id="my-picks" hidden>
+    <div id="my-stats" aria-label="My prediction statistics"></div>
+    <div id="last-result" role="status"></div>
+    <details>
+      <summary>My prediction history</summary>
+      <ol id="pick-history"></ol>
+      <button id="earlier-picks" type="button" class="link-button" hidden>Show older picks</button>
+    </details>
+  </div>
+</section>
+<section class="panel section-panel"><div class="section-heading"><div><div class="eyebrow">THE ACTION</div><h2>Ball-by-ball</h2></div><span class="muted" id="feed-status">Connecting to live feed…</span></div><div id="feed" class="feed" aria-live="polite"><div class="empty">Waiting for the first delivery…</div></div></section>
+</div><aside class="side-column">
+<section class="panel section-panel leaderboard-panel" aria-labelledby="rank-heading">
+  <div class="eyebrow">LEADERBOARD</div>
+  <h2 id="rank-heading">Prediction points</h2>
+  <div id="my-rank" hidden></div>
+  <ol id="leaderboard" aria-label="Top 50 fans"></ol>
+  <p id="rank-status" role="status">Loading standings…</p>
+  <button id="rank-retry" type="button" class="link-button" hidden>Retry standings</button>
+</section>
+
+<section class="panel section-panel ask-panel" aria-labelledby="ask-title">
+  <div class="eyebrow">MATCH ASSISTANT</div>
+  <h2 id="ask-title">Ask the match<span class="accent">.</span></h2>
+  <p class="description" id="assistant-mode">Answers from recorded deliveries. Your questions stay out of the discussion.</p>
+  <div id="ask-answer" class="answer" role="log" aria-label="Your questions and answers" tabindex="0"></div>
+  <div class="ask-ideas" aria-label="Suggested questions">
+    <button type="button">Current score?</button><button type="button">Last over?</button>
+    <button type="button">How many sixes?</button><button type="button">Runs needed?</button>
+    <button type="button">Who is the top scorer?</button>
+  </div>
+  <form id="ask-form" class="ask-form">
+    <label class="sr-only" for="ask-question">Ask about the selected match</label>
+    <input id="ask-question" maxlength="500" placeholder="How many wickets?" autocomplete="off" required>
+    <div class="ask-actions"><button class="button ask-button" type="submit">Ask ↗</button>
+    <button type="button" class="link-button" id="voice-ask" hidden>Dictate</button>
+    <button type="button" class="link-button" id="clear-ask" hidden>Clear thread</button></div>
+  </form>
+  <p id="ask-status" role="status" class="room-status"></p>
+</section><section class="offline-note"><span>↗</span><span>Last score is saved on this device and available offline.</span></section></aside></div></div><footer>KRiKBUZZ LIVE <span>·</span> Built for the love of the game.</footer></main><dialog id="account-dialog" aria-labelledby="account-title">
+  <div class="auth-form">
+    <button class="dialog-close" type="button" aria-label="Close account">×</button>
+    <div class="eyebrow">YOUR ACCOUNT</div>
+    <h2 id="account-title"></h2>
+    <div id="account-email"></div>
+    <div id="account-role"></div>
+    <details>
+      <summary>Account ID</summary>
+      <code id="account-id"></code>
+    </details>
+    <button class="button" id="logout" type="button">Sign out</button>
+    <p id="logout-error" class="form-message" role="alert"></p>
+  </div>
+</dialog>
+<dialog id="auth-dialog" aria-labelledby="auth-title"><form id="auth-form" class="auth-form"><button class="dialog-close" type="button" aria-label="Close">×</button><div class="eyebrow">WELCOME TO THE STANDS</div><h2 id="auth-title">Sign in</h2><p class="description">Join the match in real time.</p><div id="name-field" hidden><label for="auth-name">Your name</label><input id="auth-name" autocomplete="name" maxlength="50"></div><label for="auth-email">Email</label><input id="auth-email" type="email" maxlength="254" autocomplete="email" required><label for="auth-password">Password</label><input id="auth-password" type="password" maxlength="72" autocomplete="current-password" minlength="8" required><button class="button auth-submit" type="submit">Sign in ↗</button><p id="auth-error" class="form-message" aria-live="polite"></p><button id="auth-mode" type="button" class="link-button">New to Krikbuzz? Create an account</button></form></dialog><script type="module" src="/app.js"></script></body></html>
